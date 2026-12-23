@@ -30,6 +30,10 @@ Datum: 23. 12. 2026. **Pouze lokální demo, žádné produkční NFC ani veřej
 4. Založit PostgreSQL schéma s migracemi, sjednotit identity a sezónní entity dle specifikace. Dokončit integraci bezpečného fyzického claimu do herního průchodu, obnovu relace a reálné prohlížečové testy.
 5. Rozšířit Story Studio o no-code předpublikační simulaci a pravidla. Teprve poté fyzický pilot.
 
+## Další vývojová mechanika: detektivní rekonstrukce
+
+- [ ] Znovupoužitelný no-code typ případu – poslední hodiny před smrtí fiktivní oběti nebo před zmizením: rekonstrukce časové osy, navštívených míst a činností, porovnání svědectví, dedukce podložená důkazy. Nelineární průzkum, alternativní důkazy a nepovinná hlubší vrstva příběhu. Specifikace a akceptační testy: [Issue #2](https://github.com/Quertz/prague-underground/issues/2). Implementace dosud nezačala; termín sezóny není určen.
+
 ## Rozhodnutí
 
 První hratelný prototyp má záměrně minimum externích závislostí a jeden proces bez přístupu na Alfréda. Finální stack z předchozího návrhu zůstává otevřený. Schválené požadavky v5 mají přednost; toto je průběžný stav, ne redukce cílového rozsahu.
