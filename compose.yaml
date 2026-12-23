@@ -1,0 +1,14 @@
+services:
+  demo:
+    build: .
+    environment:
+      PU_MODE: demo
+      PU_DEMO_DB: /app/data/demo.sqlite3
+      PU_DEMO_ADMIN_TOKEN: ${PU_DEMO_ADMIN_TOKEN:?Set a unique demo admin token in .env}
+    ports:
+      - "127.0.0.1:8087:8000"
+    volumes:
+      - demo-data:/app/data
+    restart: unless-stopped
+volumes:
+  demo-data:
