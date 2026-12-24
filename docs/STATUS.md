@@ -1,4 +1,12 @@
-# Stav vývoje — 0.1.0-alpha.1
+# Stav vývoje — 0.1.0-alpha.2 (Cloudflare)
+
+**Aktualizace 24. 12. 2026:** Připravena migrace demo aplikace na Workers + static assets + D1 a volitelně Pages + Functions + D1; preferovaný postup přímého nasazení popisuje [CLOUDFLARE.md](CLOUDFLARE.md). Původní FastAPI zůstává jako historická alternativa, nikoli aktivní druhý backend. Níže zachovaný stav alpha.1 platí pro původní prototyp. D1 zatím není nasazené na uživatelském účtu, nové demo používá čistou databázi. Požadavky příběhu a no-code zůstávají platné.
+
+- 9 z 9 testů cloudové varianty prošlo; obě kompilované varianty prošly lokálním workerd + D1 smoke testem se simulovaným asset bindingem. Wrangler D1 lokální migrace a Worker dry run úspěšné. Reálný Pages dev server a Miniflare assets router blokovány prostředím/konfigurací. Skutečné cloudové nasazení a mobilní testy zatím neověřeny.
+- Přímý deploy vyžaduje autorizovaný Cloudflare účet, izolovanou D1 a dvě odlišná tajemství; demo je ve výchozím stavu uzavřené.
+- Další vývoj databáze v D1 nebo případné PostgreSQL integraci podle ověřených požadavků, nemění se akceptační kritéria.
+
+## Předchozí stav — 0.1.0-alpha.1
 
 Datum: 23. 12. 2026. **Pouze lokální demo, žádné produkční NFC ani veřejná sezóna.**
 

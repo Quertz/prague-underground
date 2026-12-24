@@ -1,0 +1,20 @@
+{
+  "name": "prague-underground-pages",
+  "version": "0.1.0-alpha.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "test": "node --test tests/cloudflare/*.test.mjs",
+    "check": "node --check functions/_middleware.js && node --check cloudflare/api.js && node --check cloudflare/worker.js && node --check frontend/player/app.js && node --check frontend/story-studio/app.js",
+    "pretest": "npm run build",
+    "test:runtime": "npm run build && wrangler pages functions build --outdir .wrangler/pages-test --compatibility-date 2026-12-01 && node tests/cloudflare/runtime-smoke.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261217.1",
+    "wrangler": "4.177.0"
+  }
+}
