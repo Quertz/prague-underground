@@ -17,3 +17,6 @@ wrangler.toml
 dist/
 
 wrangler.worker.toml
+
+.cloudflare-demo/
+.cloudflare-demo.worker.toml

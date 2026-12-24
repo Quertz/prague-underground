@@ -6,7 +6,26 @@
 
 Ověřený příklad architektury, nikoli převzatý kód: [izomapa / konfigurace](https://github.com/adamklatovsky/izomapa/blob/main/hlaseni/wrangler.example.jsonc). Workers obsluhuje jak statické soubory, tak API a D1. V tomto repozitáři navíc vyžadujeme, aby **každá** cesta prošla přístupovou kontrolou (`run_worker_first = true`). Cloudflare nyní pro nové full-stack projekty doporučuje Workers se static assets; Pages alternativa níže je stále připravená.
 
-### Jednorázová příprava
+### Alfréd — jednorázový a opakovaný deploy (preferovaný automatický postup)
+
+V trvalém soukromém checkoutu větve `develop/cloudflare-pages` (Node 24):
+
+```sh
+npm ci
+npx wrangler whoami
+# Pokud ještě není autorizován: npx wrangler login (nebo předem autorizované credentials).
+# Jednou – dosaď ID svého autorizovaného Cloudflare účtu, nikoli API token:
+CLOUDFLARE_ACCOUNT_ID=<32_hex_account_id> npm run deploy:cloudflare -- --init
+# Příště po stažení nové verze pouze:
+npm ci
+npm run deploy:cloudflare -- --deploy
+```
+
+Skript spustí testy, ověří přístup k explicitně vybranému účtu, založí unikátně pojmenovanou D1 a Worker, aplikuje migrace, vygeneruje dvě odlišná náhodná tajemství, provede dry-run, nasadí pomocí `wrangler deploy --secrets-file` a zkontroluje skutečnou HTTPS URL (anonymní 401, zdraví služby, Studio, zakázané NFC). Konfigurace i stav jsou ignorované Gitem; hesla se nezapisují do reportu. Stav `.cloudflare-demo/state.json` a hesla `.cloudflare-demo/secrets.json` (0600) uchovávej v soukromém checkoutu a zálohuj bezpečně, jinak další nasazení není automaticky možné. Hesla předat vlastníkovi bezpečně, např. přes jeho správce hesel. Při selhání nepřeskakuj kontrolu identity databáze; skript nikdy nemaže prostředky ani neobnovuje neznámou databázi. Po nejednoznačném selhání před získáním UUID vyžaduje ruční kontrolu účtu. Nasazovací skript je ověřen syntakticky a lokálními bezpečnostními testy; jeho vzdálené příkazy a kontrola URL dosud nebyly spuštěny na skutečném účtu.
+
+Následující ruční postup je alternativa pro diagnostiku nebo vlastní konfiguraci; nekombinuj ho se skriptem pro stejné prostředky.
+
+### Jednorázová ruční příprava
 
 1. Na Macu nebo Alfrédovi s autorizovaným přístupem ke GitHubu stáhni větev `develop/cloudflare-pages`. Použij Node.js 24.
 2. Přihlášení do vlastního Cloudflare účtu provede oprávněný uživatel. Nevyžaduj, neposílej ani necommituj API tokeny, hesla, existující NFC klíče. Nevytvářej prostředky v cizím účtu a nevyužívej existující produkční DB/Worker. Předem ověř, že názvy jsou volné, nebo zvol nové unikátní názvy.

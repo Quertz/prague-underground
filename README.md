@@ -12,6 +12,20 @@ Městská detektivní hra, veřejná hra zdarma; interní zadání a spoilery: [
 
 **[Kompletní postup nasazení](docs/CLOUDFLARE.md)** — včetně D1, dvou tajemství, přímého CLI nasazení a Pages nastavení. Nejdříve je nutné vytvořit vlastní Cloudflare projekt a databázi, konfigurace neobsahuje skutečné ID účtu ani tajemství.
 
+## Alfréd: přímé nasazení
+
+Po autorizaci Wrangleru v tvém Cloudflare účtu:
+
+```sh
+npm ci
+CLOUDFLARE_ACCOUNT_ID=<32_hex_account_id> npm run deploy:cloudflare -- --init
+# další vydání:
+npm ci
+npm run deploy:cloudflare -- --deploy
+```
+
+První příkaz vytvoří novou izolovanou D1 a Worker; aktualizace zachovají stejnou databázi a adresu. Skript nepublikuje veřejnou hru a neodesílá tajemství do Gitu. Vzdálené spuštění zatím neověřeno.
+
 ## Místní testy (Node 24)
 
 ```sh
