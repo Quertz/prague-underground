@@ -1,0 +1,14 @@
+# Copy to git-ignored wrangler.toml and replace database ID before using CLI.
+# Git-connected Pages uses dashboard bindings; this example is NOT auto-loaded.
+name = "prague-underground-demo"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[vars]
+PU_MODE = "demo"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prague-underground-demo"
+database_id = "REPLACE_WITH_DEMO_D1_UUID"
+migrations_dir = "migrations"

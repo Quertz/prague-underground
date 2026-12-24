@@ -1,49 +1,42 @@
 # PRAGUE UNDERGROUND
 
-Soukromý vývojový repozitář městské detektivní hry. Závazné zadání je v [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md); obsahuje interní spoilery.
+Městská detektivní hra, veřejná hra zdarma; interní zadání a spoilery: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md).
 
-## Stav: 0.1.0-alpha.1 — izolované laboratorní demo
+## 0.1.0-alpha.2 — Cloudflare, soukromé laboratorní demo
 
-- Player Frontend: tři simulované fragmenty FRAGMENT 42, persistentní pseudonymní spis a finální dedukce, serverový čas, volitelné zveřejnění a stránkovaný žebříček.
-- Story Studio: formulářový editor příběhu, libovolný počet fragmentů a otázek v rámci limitů, kontrola vazeb, koncept, neměnná publikace a agregovaná demo analytika.
-- Reálné NFC je záměrně vypnuté. Všechny výsledky jsou pouze demo; aplikace odmítne start v produkčním režimu. **Nezveřejňovat do internetu.**
+**Preferováno: přímé nasazení Cloudflare Workers + static assets + D1.** Alternativně Git-connected Cloudflare Pages + Functions + D1. Obě varianty využívají shodné JavaScriptové API, stejné HTML/CSS/JS klienty a SQL migrace. Žádný stálý server ani Docker není pro cloudovou variantu potřeba. Původní FastAPI prototyp je zachován, viz [lokální návod](docs/LOCAL_FASTAPI_DEMO.md).
 
-Technický řez používá FastAPI, SQLite a jednoduché HTML/CSS/JavaScript bez build nástrojů. Je to vývojová volba pro rychlý ověřitelný prototyp, nikoliv změna cílové architektury (PostgreSQL a oddělené klienty ve specifikaci). React/TypeScript, PostgreSQL, PWA instalace a Field Commander zatím neimplementovány. Specifika, testy a další kroky: [docs/STATUS.md](docs/STATUS.md).
+- Player Frontend: fiktivní FRAGMENT 42, simulované NFC, pseudonymní spis, dedukce, serverový čas a žebříček.
+- Story Studio: tvorba a publikace jednoduchých případů formulářem, základní analytika.
+- Reálné NFC záměrně vypnuté. Produkční režim není implementován. Veškerý obsah demo je chráněn odděleným přístupovým heslem; neotvírat veřejnosti. Žádná skutečná data hráčů, klíče NFC ani provozní údaje.
 
-## Lokální spuštění (doporučeno pro vývoj)
+**[Kompletní postup nasazení](docs/CLOUDFLARE.md)** — včetně D1, dvou tajemství, přímého CLI nasazení a Pages nastavení. Nejdříve je nutné vytvořit vlastní Cloudflare projekt a databázi, konfigurace neobsahuje skutečné ID účtu ani tajemství.
 
-```sh
-python -m venv .venv
-. .venv/bin/activate
-pip install -r backend/requirements-dev.txt
-export PU_DEMO_ADMIN_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
-printf '%s\n' "$PU_DEMO_ADMIN_TOKEN"
-python -m uvicorn backend.app.asgi:app --host 127.0.0.1 --port 8000
-```
+## Alfréd: přímé nasazení
 
-- Hráč: http://127.0.0.1:8000/
-- Studio: http://127.0.0.1:8000/studio (zadej hodnotu `PU_DEMO_ADMIN_TOKEN`)
-- Health: http://127.0.0.1:8000/healthz
-
-Token neposílat do GitHubu, logů nebo chatu. Demo databáze je v `data/demo.sqlite3`; lze nastavit `PU_DEMO_DB` na samostatný místní soubor. Při ztrátě cookie se profil v této verzi nedá obnovit. Vyřazení testovacích dat řešit smazáním výhradně zvolené demo databáze po zastavení procesu, nikdy produkčního úložiště.
-
-## Budoucí test na Alfrédovi (Docker Compose)
-
-Připravili jsme manifest, ale nebyl spuštěn na Alfrédovi ani otestován Docker buildem v tomto prostředí. Po revizi a potvrzení volného portu 8087 vytvoř `.env` se silným náhodným `PU_DEMO_ADMIN_TOKEN` (viz `.env.example`); soubor je ignorovaný Gitem. Pak:
+Po autorizaci Wrangleru v tvém Cloudflare účtu:
 
 ```sh
-docker compose up --build -d
-curl http://127.0.0.1:8087/healthz
+npm ci
+CLOUDFLARE_ACCOUNT_ID=<32_hex_account_id> npm run deploy:cloudflare -- --init
+# další vydání:
+npm ci
+npm run deploy:cloudflare -- --deploy
 ```
 
-Port je vázán jen na localhost hostitele. Přistupovat přes explicitně autorizovaný SSH tunel nebo jiný soukromý přístup; nevystavovat demo veřejnosti. Nepoužívat produkční data, klíče, doménu ani databázi. Zastavení: `docker compose down` (bez `-v`, aby zůstala demo data). Nasazení vyžaduje ověření skutečného prostředí.
+První příkaz vytvoří novou izolovanou D1 a Worker; aktualizace zachovají stejnou databázi a adresu. Skript nepublikuje veřejnou hru a neodesílá tajemství do Gitu. Vzdálené spuštění zatím neověřeno.
 
-## Testy
+## Místní testy (Node 24)
 
 ```sh
-python -m unittest discover -s backend/tests -v
-node --check frontend/player/app.js
-node --check frontend/story-studio/app.js
+npm ci
+npm run check
+npm test
+npm run test:runtime
 ```
 
-Návrhy dalších iterací patří do pull requestů, nikoli do ručních zásahů v nasazené instanci. Nepřepisovat hlavní specifikaci bez schválení změny požadavků.
+Testy ověřují herní API, SQL, výstup pro CDN a lokální Cloudflare workerd/D1. Nejde o ověření cloudového účtu nebo skutečného mobilního prohlížeče.
+
+## Další vývoj
+
+Nejdříve hardware/SDM PoC, potom bezpečný produkční backend, D1 nebo další DB podle naměřeného zatížení, no-code pravidla/hloubky, Field Commander, PWA a sezónní správa. [Stav vývoje](docs/STATUS.md). Detektivní rekonstrukce posledních hodin je [Issue #2](https://github.com/Quertz/prague-underground/issues/2).

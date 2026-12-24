@@ -1,0 +1,60 @@
+{
+  "title": "FRAGMENT 42 — laboratorní případ",
+  "briefing": "Nad Prahou se rozpadlo neznámé těleso. Ve třech nalezených krystalech se zachovaly útržky utajeného výzkumu. Prozkoumej je v libovolném pořadí a zjisti původ tělesa, účel mise a bezpečný postup. Toto je fiktivní testovací případ, nikoli skutečná událost.",
+  "fragments": [
+    {
+      "id": "a1",
+      "title": "Poslední snímek",
+      "story": "Svědkyně předala tři snímky. Archivní měření ukazuje, že těleso změnilo směr mimo předpovězenou dráhu a vyslalo pravidelnou sérii signálů před plánovaným rozpadem. Podobný vzor neodpovídá běžnému kameni.",
+      "evidence": "Změna dráhy, kontrolovaný rozpad a pravidelný signál ukazují na umělou sondu.",
+      "hint": "Porovnej předpovězenou a zaznamenanou dráhu."
+    },
+    {
+      "id": "b1",
+      "title": "Poslední hlas",
+      "story": "Rekonstrukce záznamu: „Náš domov se ztrácí. Uchovejte naše města, příběhy a jména. Předáváme je světu, který umí číst.“ Vzorek obsahuje osobní zvukové vzpomínky.",
+      "evidence": "Krystaly nesou archiv paměti zanikající civilizace určený k předání.",
+      "hint": "Všimni si, co si odesílatel přeje uchovat."
+    },
+    {
+      "id": "c1",
+      "title": "Vondrův zákaz",
+      "story": "Výzkumný protokol: po inicializaci WRITE zůstal zkušební vzorek prázdný. Vondra ručně zastavil experiment a označil režim READ ONLY jako jediný neztrátový postup.",
+      "evidence": "Zápis by přepsal archiv; režim READ ONLY uchová originál.",
+      "hint": "Porovnej následky režimů WRITE a READ ONLY."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Co dopadlo nad Prahu?",
+      "options": [
+        "Přirozený asteroid",
+        "Uměle vytvořená sonda",
+        "Pozemský satelit bez archivu"
+      ],
+      "correct": 1,
+      "evidence_id": "a1"
+    },
+    {
+      "prompt": "Jaký byl účel mise?",
+      "options": [
+        "Těžba energie",
+        "Průzkum pro útok",
+        "Uchování paměti civilizace"
+      ],
+      "correct": 2,
+      "evidence_id": "b1"
+    },
+    {
+      "prompt": "Jak bezpečně pokračovat ve výzkumu?",
+      "options": [
+        "READ ONLY",
+        "WRITE inicializace",
+        "Zničit všechny vzorky"
+      ],
+      "correct": 0,
+      "evidence_id": "c1"
+    }
+  ],
+  "epilogue": "Případ uzavřen. Rozptýlené krystaly jsou paměťovou schránkou, nikoli zbraní. Díky tvému vyšetřování může být archiv rekonstruován bez vymazání originálu."
+}
